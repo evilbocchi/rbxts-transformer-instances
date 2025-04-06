@@ -1,4 +1,5 @@
 import ts from "typescript";
+import { CREATABLE_INSTANCES } from "./instance-classes";
 
 /**
  * This is the transformer's configuration, the values are passed from the tsconfig.
@@ -35,22 +36,15 @@ function visitExpression(context: TransformContext, node: ts.Expression): ts.Exp
     // Check for new expressions (new Part())
     if (ts.isNewExpression(node)) {
         const { expression, arguments: args } = node;
-        
+
         // Check if it's a simple identifier (e.g., Part, not Something.Part)
         if (ts.isIdentifier(expression)) {
             const className = expression.text;
-            
-            // Check if it's an Instance-derived class (assuming basic Roblox classes for now)
-            const instanceClasses = [
-                "Part", "Model", "Folder", "Script", "LocalScript", "ModuleScript",
-                "Frame", "TextLabel", "TextButton", "ImageLabel", "ImageButton",
-                "Sound", "Animation", "BoolValue", "StringValue", "NumberValue",
-                // Add more Roblox classes as needed
-            ];
-            
-            if (instanceClasses.includes(className)) {
+
+            // Use the imported list of creatable instances
+            if (CREATABLE_INSTANCES.includes(className)) {
                 const { factory } = context;
-                
+
                 // Create new Instance("ClassName") expression
                 return factory.createNewExpression(
                     factory.createIdentifier("Instance"),
@@ -77,7 +71,7 @@ function visitNode(context: TransformContext, node: ts.Node): ts.Node | ts.Node[
     return context.transform(node);
 }
 
-export default function(program: ts.Program, config: TransformerConfig = { _: undefined }) {
+export default function (program: ts.Program, config: TransformerConfig = { _: undefined }) {
     return (context: ts.TransformationContext) => {
         const transformContext = new TransformContext(program, context, config);
         return (file: ts.SourceFile) => {

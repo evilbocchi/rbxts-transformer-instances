@@ -12,7 +12,6 @@ This transformer automatically converts constructor-style instance creation (`ne
 - 🔍 Full TypeScript type safety
 - ⚡ Zero runtime overhead (transforms at compile-time)
 - 🔄 Supports all creatable Roblox instance types
-- 📦 Easy to install and use
 
 ## Installation
 

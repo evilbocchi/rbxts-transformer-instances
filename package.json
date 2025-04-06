@@ -1,6 +1,6 @@
 {
 	"name": "rbxts-transformer-instances",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Enable the use of instance constructors, reducing boilerplate.",
 	"main": "out/index.js",
 	"author": "evilbocchi",
