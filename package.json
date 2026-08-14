@@ -14,7 +14,7 @@
 		"build": "tsc",
 		"watch": "tsc -w",
 		"test": "bun test",
-		"generate-declarations": "node scripts/generate-declarations.js"
+		"generate-declarations": "bun scripts/generate-declarations.ts"
 	},
 	"dependencies": {
 		"typescript": "^5.5.3"
