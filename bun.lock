@@ -4,13 +4,14 @@
   "workspaces": {
     "": {
       "name": "rbxts-transformer-instances",
-      "dependencies": {
-        "typescript": "^5.5.3",
-      },
       "devDependencies": {
         "@rbxts/types": "^1.0.943",
         "@types/node": "^26.2.0",
         "@types/ts-expose-internals": "npm:ts-expose-internals@5.6.3",
+        "typescript": "^5.5.3",
+      },
+      "peerDependencies": {
+        "typescript": ">=5.0.0",
       },
     },
   },

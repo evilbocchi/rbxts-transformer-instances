@@ -29,7 +29,7 @@ Add the transformer to your `tsconfig.json`:
         ...
         "plugins": [
 			{
-				"transform": "rbxts-transformer-instances",
+				"transform": "rbxts-transformer-instances"
 			}
 		]
     },
